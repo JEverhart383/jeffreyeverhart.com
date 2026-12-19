@@ -2,7 +2,7 @@
 name: "WP Engine"
 highlights:
   - "Educated 1000's of developers on headless CMS and web framework best practices across writing, videos, and live events"
-  - "Grew a Discord community by 300% from 2022 to 2023
+  - "Grew a Discord community by 300% from 2022 to 2023"
   - "Supported a Node-based frontend hosting product for the world's largest managed WordPress company, built to compete with Netlify and Vercel"
   - "Contributed to open-source frameworks and plugins like Faust.js and WP GraphQL, which are used by ten of thousands of developers"
   - "Led a full rebuild of Headless Platform docs on Astro starlight, which now serves as the platform for all technical docs and earned a case study from Astro"
