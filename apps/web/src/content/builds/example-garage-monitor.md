@@ -8,8 +8,8 @@ components: ["Raspberry Pi Zero 2 W", "reed switch", "DHT22", "5V relay module"]
 materials: ["scrap maple", "PETG enclosure"]
 tools: ["soldering iron", "Python", "MQTT"]
 repoUrl: "https://github.com/JEverhart383/REPLACE_ME"
-models:
-  - example-parametric-bracket
+# models:
+#   - example-parametric-bracket
 tags: ["raspberry-pi", "home-automation"]
 draft: true
 ---
