@@ -1,0 +1,92 @@
+---
+import { formatDate } from '@/lib/collections';
+/**
+ * Grid card for videos. The thumbnail is always a YouTube frame, so it gets
+ * the full card width at 16:9 with a play button, like a player poster.
+ */
+interface Props {
+  title: string;
+  date: Date;
+  summary?: string;
+  image?: string;
+  /** Publisher, show name, series. */
+  meta?: string;
+  /** Formatted duration, shown over the thumbnail. */
+  duration?: string;
+  /** Where the card links. Omit for entries with nowhere to point. */
+  href?: string;
+  external?: boolean;
+  /** Verb for the link label — "Listen" for podcasts. */
+  action?: string;
+  /** The original is gone: suppress the outbound link and say so. */
+  dead?: boolean;
+}
+
+const {
+  title,
+  date,
+  summary,
+  image,
+  meta,
+  duration,
+  href,
+  external = false,
+  action = 'Watch',
+  dead = false,
+} = Astro.props;
+
+const linkHref = dead ? undefined : href;
+const linkAttrs = external && linkHref ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const Frame = linkHref ? 'a' : 'div';
+const frameAttrs = linkHref ? { href: linkHref, ...linkAttrs, 'aria-label': `${action}: ${title}` } : {};
+---
+
+<article class="video-card group bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+  <Frame {...frameAttrs} class="block relative aspect-video bg-gray-900 overflow-hidden">
+    {image && (
+      <img
+        src={image}
+        alt=""
+        class="w-full h-full object-cover scale-[1.04] transition-transform duration-300 group-hover:scale-110"
+        loading="lazy"
+      />
+    )}
+    {linkHref && <span class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></span>}
+    {linkHref && <span class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+      <span class="w-14 h-14 rounded-full bg-brand-yellow text-gray-900 flex items-center justify-center shadow-lg transition-colors">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+        </svg>
+      </span>
+    </span>}
+    {duration && (
+      <span class="absolute bottom-2 right-2 bg-black/80 text-white text-xs font-sans font-semibold px-1.5 py-0.5 rounded">
+        {duration}
+      </span>
+    )}
+  </Frame>
+
+  <div class="p-4 flex flex-col flex-1">
+    <p class="text-xs text-gray-500 font-sans mb-1">
+      {formatDate(date)}
+      {meta && <span> &middot; {meta}</span>}
+    </p>
+    <h2 class="text-base font-sans font-bold text-gray-900 mb-2">
+      {linkHref ? (
+        <a href={linkHref} {...linkAttrs} class="hover:text-brand-blue transition-colors">
+          {title}{external && <span aria-hidden="true" class="text-gray-400"> &nearr;</span>}
+        </a>
+      ) : (
+        title
+      )}
+    </h2>
+    {summary && (
+      <p class="font-serif text-gray-600 text-sm leading-relaxed line-clamp-3">{summary}</p>
+    )}
+    {dead && (
+      <p class="mt-3 font-sans text-xs text-gray-500 italic">
+        The original is no longer online. A copy is kept in the archive.
+      </p>
+    )}
+  </div>
+</article>

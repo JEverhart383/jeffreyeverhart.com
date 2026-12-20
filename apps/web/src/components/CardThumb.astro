@@ -1,0 +1,19 @@
+---
+/**
+ * Square thumbnail tile for the horizontal list cards (PostCard, MediaCard).
+ * Shows the whole image: our hero images are a mix of logos, screenshots and
+ * odd aspect ratios, and cropping them into a fixed frame cuts them apart.
+ * Videos and talks use VideoCard instead.
+ */
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<div class="card-thumb hidden sm:block shrink-0 pt-4 pl-4 sm:pt-6 sm:pl-6">
+  <div class="w-16 md:w-24 lg:w-28 aspect-square rounded-md border border-gray-100 bg-gray-50 p-2 flex items-center justify-center">
+    <img src={src} alt="" class="max-w-full max-h-full object-contain" loading="lazy" />
+  </div>
+</div>

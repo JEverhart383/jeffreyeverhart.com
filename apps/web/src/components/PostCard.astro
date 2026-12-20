@@ -1,5 +1,6 @@
 ---
 import { formatDate } from '@/lib/collections';
+import CardThumb from './CardThumb.astro';
 interface Props {
   title: string;
   date: Date;
@@ -15,18 +16,7 @@ const formattedDate = formatDate(date);
 ---
 
 <article class="post-card bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden flex flex-row">
-  {heroImage && (
-    <div class="hidden md:flex items-center w-36 lg:w-48 shrink-0 bg-gray-50">
-      <div class="relative w-full aspect-video">
-        <img
-          src={heroImage}
-          alt=""
-          class="w-full h-full object-cover"
-          loading="lazy"
-        />
-      </div>
-    </div>
-  )}
+  {heroImage && <CardThumb src={heroImage} />}
   <div class="p-4 sm:p-6 flex flex-col justify-between flex-1 min-w-0">
     <div>
       <p class="post-meta text-xs text-gray-500 font-sans mb-1">

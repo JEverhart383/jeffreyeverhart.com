@@ -1,5 +1,6 @@
 ---
 import { formatDate } from '@/lib/collections';
+import CardThumb from './CardThumb.astro';
 interface Props {
   title: string;
   date: Date;
@@ -9,7 +10,7 @@ interface Props {
   image?: string;
   /** Line above the title — publisher, show name, venue. */
   meta?: string;
-  /** Small pill over the thumbnail, e.g. a duration or format. */
+  /** Short label in the meta line, e.g. a status or format. */
   badge?: string;
   /** Where the card links. Omit for entries with nowhere to point. */
   href?: string;
@@ -42,24 +43,13 @@ const linkAttrs = external && !dead
 ---
 
 <article class="post-card bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden flex flex-row">
-  {image && (
-    <div class="hidden md:flex items-center w-36 lg:w-48 shrink-0 bg-gray-50">
-      <div class="relative w-full aspect-video">
-        <img src={image} alt="" class="w-full h-full object-cover" loading="lazy" />
-        {badge && (
-          <span class="absolute bottom-1 right-1 bg-black/75 text-white text-[11px] font-sans px-1.5 py-0.5 rounded">
-            {badge}
-          </span>
-        )}
-      </div>
-    </div>
-  )}
+  {image && <CardThumb src={image} />}
   <div class="p-4 sm:p-6 flex flex-col justify-between flex-1 min-w-0">
     <div>
       <p class="post-meta text-xs text-gray-500 font-sans mb-1">
         {formattedDate}
         {meta && <span> &middot; {meta}</span>}
-        {!image && badge && <span> &middot; {badge}</span>}
+        {badge && <span> &middot; {badge}</span>}
       </p>
       <h2 class="text-lg sm:text-xl font-sans font-bold text-gray-900 mb-2">
         {linkHref ? (

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import MediaCard from '@/components/MediaCard.astro';
+import VideoCard from '@/components/VideoCard.astro';
 import { getCollection } from 'astro:content';
 import { published, byDateDesc, youtubeThumbnail, formatDuration, hasBody } from '@/lib/collections';
 import { orgResolver } from '@/lib/links';
@@ -21,8 +21,8 @@ const sections = [
 /** Entries with a body get a page here; the rest link straight to the platform. */
 function destination(video: (typeof videos)[number]) {
   return hasBody(video)
-    ? { href: `/work/videos/${video.slug}`, external: false, cta: 'Watch' }
-    : { href: video.data.url, external: true, cta: 'Watch' };
+    ? { href: `/work/videos/${video.slug}`, external: false }
+    : { href: video.data.url, external: true };
 }
 ---
 
@@ -34,7 +34,7 @@ function destination(video: (typeof videos)[number]) {
     <h1 class="font-sans text-4xl font-bold">Videos</h1>
   </div>
 
-  <section class="max-w-3xl mx-auto px-4 py-12">
+  <section class="max-w-5xl mx-auto px-4 py-12">
     {sections.length === 0 ? (
       <p class="font-serif text-gray-500 text-center">No videos yet.</p>
     ) : (
@@ -43,9 +43,9 @@ function destination(video: (typeof videos)[number]) {
           <h2 class="section-title text-xs font-sans font-bold uppercase tracking-widest text-gray-400 mb-6">
             {section.heading}
           </h2>
-          <div class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {section.items.map((video) => (
-              <MediaCard
+              <VideoCard
                 title={video.data.title}
                 date={video.data.date}
                 summary={video.data.summary}
@@ -54,7 +54,7 @@ function destination(video: (typeof videos)[number]) {
                   (video.data.videoId ? youtubeThumbnail(video.data.videoId) : undefined)
                 }
                 meta={[video.data.publisher ?? orgs.name(video.data.org), video.data.series].filter(Boolean).join(' · ') || undefined}
-                badge={
+                duration={
                   video.data.durationSeconds
                     ? formatDuration(video.data.durationSeconds)
                     : undefined
